@@ -1,0 +1,1728 @@
+{
+  "datasets": [
+    {
+      "name": "99eeeb30",
+      "displayName": "tb_silver_viagens_diretoria",
+      "queryLines": [
+        "select * from tb_silver_viagens_diretoria"
+      ],
+      "columns": [
+        {
+          "displayName": "custo_viajante",
+          "description": "custo de viagem por viajante",
+          "expression": "sum(valor_total)/count(viajante)"
+        },
+        {
+          "displayName": "tipo_contrato",
+          "description": "",
+          "expression": "CASE WHEN cargo LIKE 'PB%' THEN 'contratado' ELSE 'empregado' end "
+        }
+      ],
+      "catalog": "projeto_petro",
+      "schema": "viagens"
+    }
+  ],
+  "pages": [
+    {
+      "name": "40ac0106",
+      "displayName": "Geral",
+      "layout": [
+        {
+          "widget": {
+            "name": "3365015b",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "99eeeb30",
+                  "fields": [
+                    {
+                      "name": "mes_ano",
+                      "expression": "`mes_ano`"
+                    },
+                    {
+                      "name": "sum(valor_total)",
+                      "expression": "SUM(`valor_total`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "mes_ano",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "custom-order",
+                      "orderedValues": [
+                        "01/2023",
+                        "02/2023",
+                        "03/2023",
+                        "04/2023",
+                        "05/2023",
+                        "06/2023",
+                        "07/2023",
+                        "08/2023",
+                        "09/2023",
+                        "10/2023",
+                        "11/2023",
+                        "12/2023",
+                        "01/2024",
+                        "02/2024",
+                        "03/2024",
+                        "04/2024",
+                        "05/2024",
+                        "06/2024",
+                        "07/2024",
+                        "08/2024",
+                        "09/2024",
+                        "10/2024",
+                        "11/2024",
+                        "12/2024",
+                        "01/2025",
+                        "02/2025",
+                        "03/2025",
+                        "04/2025",
+                        "05/2025",
+                        "06/2025",
+                        "07/2025",
+                        "08/2025",
+                        "09/2025",
+                        "10/2025"
+                      ]
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(valor_total)",
+                  "axis": {
+                    "hideTitle": true,
+                    "hideGrid": true,
+                    "hideLabels": true
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "showDescription": false,
+                "title": "Valores Viagens em R$",
+                "description": ""
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "51a06f45",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "99eeeb30",
+                  "fields": [
+                    {
+                      "name": "ano_viagem",
+                      "expression": "`ano_viagem`"
+                    },
+                    {
+                      "name": "sum(valor_total)",
+                      "expression": "SUM(`valor_total`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "ano_viagem",
+                  "axis": {
+                    "hideTitle": true,
+                    "hideLabels": false,
+                    "hideGrid": true
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    },
+                    "hideGroupSeparator": true
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(valor_total)",
+                  "axis": {
+                    "hideTitle": true,
+                    "hideLabels": true,
+                    "hideGrid": true
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Gasto com viagens total"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 21,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "d73540dc",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "99eeeb30",
+                  "fields": [
+                    {
+                      "name": "ano_viagem",
+                      "expression": "`ano_viagem`"
+                    },
+                    {
+                      "name": "count(viajante)",
+                      "expression": "COUNT(`viajante`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "ano_viagem",
+                  "axis": {
+                    "hideLabels": false,
+                    "hideGrid": true,
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "count(viajante)",
+                  "axis": {
+                    "hideTitle": true,
+                    "hideLabels": true,
+                    "hideGrid": true
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Quantidade viagens total"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 21,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "18b9d633",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "99eeeb30",
+                  "fields": [
+                    {
+                      "name": "mes_ano",
+                      "expression": "`mes_ano`"
+                    },
+                    {
+                      "name": "measure(custo_viajante)",
+                      "expression": "MEASURE(`custo_viajante`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "mes_ano",
+                  "axis": {
+                    "hideLabels": false,
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "custom-order",
+                      "orderedValues": [
+                        "01/2023",
+                        "02/2023",
+                        "03/2023",
+                        "04/2023",
+                        "05/2023",
+                        "06/2023",
+                        "07/2023",
+                        "08/2023",
+                        "09/2023",
+                        "10/2023",
+                        "11/2023",
+                        "12/2023",
+                        "01/2024",
+                        "02/2024",
+                        "03/2024",
+                        "04/2024",
+                        "05/2024",
+                        "06/2024",
+                        "07/2024",
+                        "08/2024",
+                        "09/2024",
+                        "10/2024",
+                        "11/2024",
+                        "12/2024",
+                        "01/2025",
+                        "02/2025",
+                        "03/2025",
+                        "04/2025",
+                        "05/2025",
+                        "06/2025",
+                        "07/2025",
+                        "08/2025",
+                        "09/2025",
+                        "10/2025"
+                      ]
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(custo_viajante)",
+                  "axis": {
+                    "hideTitle": true,
+                    "hideLabels": true,
+                    "hideGrid": true
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "showDescription": false,
+                "title": "Custo de viagem por viajante em R$"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "8568f632",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "99eeeb30",
+                  "fields": [
+                    {
+                      "name": "mes_ano",
+                      "expression": "`mes_ano`"
+                    },
+                    {
+                      "name": "count(viajante)",
+                      "expression": "COUNT(`viajante`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "mes_ano",
+                  "axis": {
+                    "hideLabels": false,
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "custom-order",
+                      "orderedValues": [
+                        "01/2023",
+                        "02/2023",
+                        "03/2023",
+                        "04/2023",
+                        "05/2023",
+                        "06/2023",
+                        "07/2023",
+                        "08/2023",
+                        "09/2023",
+                        "10/2023",
+                        "11/2023",
+                        "12/2023",
+                        "01/2024",
+                        "02/2024",
+                        "03/2024",
+                        "04/2024",
+                        "05/2024",
+                        "06/2024",
+                        "07/2024",
+                        "08/2024",
+                        "09/2024",
+                        "10/2024",
+                        "11/2024",
+                        "12/2024",
+                        "01/2025",
+                        "02/2025",
+                        "03/2025",
+                        "04/2025",
+                        "05/2025",
+                        "06/2025",
+                        "07/2025",
+                        "08/2025",
+                        "09/2025",
+                        "10/2025"
+                      ]
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "count(viajante)",
+                  "axis": {
+                    "hideTitle": true,
+                    "hideLabels": true,
+                    "hideGrid": true,
+                    "labelAngle": 90
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "showDescription": false,
+                "title": "Quantidade de viagens registradas",
+                "description": ""
+              },
+              "mark": {
+                "colors": [
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 5
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 2
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 3
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 4
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 5
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 6
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 7
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 3,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "cf7e197c",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# <span style=\"text-align:center;display:block\"><span style=\"font-size:24px\">**Painel de Viagens da Petrobras**</span></span>\n",
+                "\n",
+                "<span style=\"text-align:center;display:block\"><span style=\"font-size:14px\">**Informações públicas disponíveis no Portal da Transparência&#32;**</span><span style=\"font-size:14px\"> </span>**Petrobras**</span>"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "2a3ec320",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "99eeeb30",
+                  "fields": [
+                    {
+                      "name": "mes_ano",
+                      "expression": "`mes_ano`"
+                    },
+                    {
+                      "name": "measure(custo_viajante)",
+                      "expression": "MEASURE(`custo_viajante`)"
+                    },
+                    {
+                      "name": "count(viajante)",
+                      "expression": "COUNT(`viajante`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "widgetType": "combo",
+              "encodings": {
+                "x": {
+                  "fieldName": "mes_ano",
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "custom-order",
+                      "orderedValues": [
+                        "01/2023",
+                        "02/2023",
+                        "03/2023",
+                        "04/2023",
+                        "05/2023",
+                        "06/2023",
+                        "07/2023",
+                        "08/2023",
+                        "09/2023",
+                        "10/2023",
+                        "11/2023",
+                        "12/2023",
+                        "01/2024",
+                        "02/2024",
+                        "03/2024",
+                        "04/2024",
+                        "05/2024",
+                        "06/2024",
+                        "07/2024",
+                        "08/2024",
+                        "09/2024",
+                        "10/2024",
+                        "11/2024",
+                        "12/2024",
+                        "01/2025",
+                        "02/2025",
+                        "03/2025",
+                        "04/2025",
+                        "05/2025",
+                        "06/2025",
+                        "07/2025",
+                        "08/2025",
+                        "09/2025",
+                        "10/2025"
+                      ]
+                    }
+                  }
+                },
+                "y": {
+                  "primary": {
+                    "fields": [
+                      {
+                        "fieldName": "measure(custo_viajante)",
+                        "displayName": "Custo por viajante"
+                      }
+                    ]
+                  },
+                  "secondary": {
+                    "fields": [
+                      {
+                        "fieldName": "count(viajante)",
+                        "displayName": "Quantidade de viagens"
+                      }
+                    ]
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "axis": {
+                    "hideTitle": true
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "showDescription": false,
+                "title": "Custo de viagem por viajante em R$ e quantidade de viagens"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 15,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "4ccda95a",
+            "queries": [
+              {
+                "name": "dashboards/01f0dd0cb30618dea084f9db967f408a/datasets/01f0dd121ac41b9daf7c7af282adc301_ano_viagem",
+                "query": {
+                  "datasetName": "99eeeb30",
+                  "fields": [
+                    {
+                      "name": "ano_viagem",
+                      "expression": "`ano_viagem`"
+                    },
+                    {
+                      "name": "ano_viagem_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "ano_viagem",
+                    "queryName": "dashboards/01f0dd0cb30618dea084f9db967f408a/datasets/01f0dd121ac41b9daf7c7af282adc301_ano_viagem"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Ano"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 2,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "41c418a2",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "99eeeb30",
+                  "fields": [
+                    {
+                      "name": "ano_viagem",
+                      "expression": "`ano_viagem`"
+                    },
+                    {
+                      "name": "measure(custo_viajante)",
+                      "expression": "MEASURE(`custo_viajante`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "ano_viagem",
+                  "axis": {
+                    "hideLabels": false,
+                    "hideGrid": true,
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(custo_viajante)",
+                  "axis": {
+                    "hideTitle": true,
+                    "hideLabels": true,
+                    "hideGrid": true
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Gasto de por viajante"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 27,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "52204fa7",
+            "queries": [
+              {
+                "name": "dashboards/01f0dd0cb30618dea084f9db967f408a/datasets/01f0dd121ac41b9daf7c7af282adc301_mes_viagem",
+                "query": {
+                  "datasetName": "99eeeb30",
+                  "fields": [
+                    {
+                      "name": "mes_viagem",
+                      "expression": "`mes_viagem`"
+                    },
+                    {
+                      "name": "mes_viagem_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "mes_viagem",
+                    "queryName": "dashboards/01f0dd0cb30618dea084f9db967f408a/datasets/01f0dd121ac41b9daf7c7af282adc301_mes_viagem"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Mês"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 2,
+            "width": 2,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "60ee34fa",
+            "queries": [
+              {
+                "name": "dashboards/01f0dd0cb30618dea084f9db967f408a/datasets/01f0dd121ac41b9daf7c7af282adc301_tipo_contrato",
+                "query": {
+                  "datasetName": "99eeeb30",
+                  "fields": [
+                    {
+                      "name": "tipo_contrato",
+                      "expression": "`tipo_contrato`"
+                    },
+                    {
+                      "name": "tipo_contrato_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "tipo_contrato",
+                    "queryName": "dashboards/01f0dd0cb30618dea084f9db967f408a/datasets/01f0dd121ac41b9daf7c7af282adc301_tipo_contrato"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Tipo contrato"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 2,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "d95c1486",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "99eeeb30",
+                  "fields": [
+                    {
+                      "name": "sum(valor_total)",
+                      "expression": "SUM(`valor_total`)"
+                    },
+                    {
+                      "name": "tipo_contrato",
+                      "expression": "`tipo_contrato`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "sum(valor_total)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "axis": {
+                    "hideTitle": true
+                  }
+                },
+                "color": {
+                  "fieldName": "tipo_contrato",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Gastos com viagens"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 27,
+            "width": 3,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS"
+    },
+    {
+      "name": "73917ebf",
+      "displayName": "Global Filters",
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS"
+    },
+    {
+      "name": "a4184a51",
+      "displayName": "Por Diretoria",
+      "layout": [
+        {
+          "widget": {
+            "name": "ef6574df",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "99eeeb30",
+                  "fields": [
+                    {
+                      "name": "Diretoria",
+                      "expression": "`Diretoria`"
+                    },
+                    {
+                      "name": "mes_ano",
+                      "expression": "`mes_ano`"
+                    },
+                    {
+                      "name": "sum(valor_total)",
+                      "expression": "SUM(`valor_total`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "mes_ano",
+                  "axis": {
+                    "hideLabels": false,
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "custom-order",
+                      "orderedValues": [
+                        "01/2023",
+                        "02/2023",
+                        "03/2023",
+                        "04/2023",
+                        "05/2023",
+                        "06/2023",
+                        "07/2023",
+                        "08/2023",
+                        "09/2023",
+                        "10/2023",
+                        "11/2023",
+                        "12/2023",
+                        "01/2024",
+                        "02/2024",
+                        "03/2024",
+                        "04/2024",
+                        "05/2024",
+                        "06/2024",
+                        "07/2024",
+                        "08/2024",
+                        "09/2024",
+                        "10/2024",
+                        "11/2024",
+                        "12/2024",
+                        "01/2025",
+                        "02/2025",
+                        "03/2025",
+                        "04/2025",
+                        "05/2025",
+                        "06/2025",
+                        "07/2025",
+                        "08/2025",
+                        "09/2025",
+                        "10/2025"
+                      ]
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(valor_total)",
+                  "axis": {
+                    "hideTitle": true,
+                    "hideGrid": true,
+                    "hideLabels": true
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Diretoria",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "showDescription": false,
+                "title": "Valores Viagens em R$",
+                "description": ""
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "3c75f11c",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "99eeeb30",
+                  "fields": [
+                    {
+                      "name": "Diretoria",
+                      "expression": "`Diretoria`"
+                    },
+                    {
+                      "name": "ano_viagem",
+                      "expression": "`ano_viagem`"
+                    },
+                    {
+                      "name": "sum(valor_total)",
+                      "expression": "SUM(`valor_total`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "ano_viagem",
+                  "axis": {
+                    "hideTitle": true,
+                    "hideLabels": false,
+                    "hideGrid": true
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(valor_total)",
+                  "axis": {
+                    "hideTitle": true,
+                    "hideLabels": true,
+                    "hideGrid": true
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Diretoria",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Gasto com viagens total"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 15,
+            "width": 3,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "5b90ea61",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "99eeeb30",
+                  "fields": [
+                    {
+                      "name": "Diretoria",
+                      "expression": "`Diretoria`"
+                    },
+                    {
+                      "name": "ano_viagem",
+                      "expression": "`ano_viagem`"
+                    },
+                    {
+                      "name": "count(viajante)",
+                      "expression": "COUNT(`viajante`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "ano_viagem",
+                  "axis": {
+                    "hideLabels": false,
+                    "hideGrid": true,
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "count(viajante)",
+                  "axis": {
+                    "hideTitle": true,
+                    "hideLabels": true,
+                    "hideGrid": true
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Diretoria",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "custom-order",
+                      "orderedValues": [
+                        "CONSELHO",
+                        "DCORP",
+                        "DE&P",
+                        "DENGE",
+                        "DFINRI",
+                        "DGC",
+                        "DLCM",
+                        "DPI",
+                        "DTEN",
+                        "PRESIDENCIA"
+                      ]
+                    }
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Quantidade viagens total"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 15,
+            "width": 3,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "9a5a437b",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "99eeeb30",
+                  "fields": [
+                    {
+                      "name": "Diretoria",
+                      "expression": "`Diretoria`"
+                    },
+                    {
+                      "name": "mes_ano",
+                      "expression": "`mes_ano`"
+                    },
+                    {
+                      "name": "measure(custo_viajante)",
+                      "expression": "MEASURE(`custo_viajante`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "mes_ano",
+                  "axis": {
+                    "hideLabels": false,
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "custom-order",
+                      "orderedValues": [
+                        "01/2023",
+                        "02/2023",
+                        "03/2023",
+                        "04/2023",
+                        "05/2023",
+                        "06/2023",
+                        "07/2023",
+                        "08/2023",
+                        "09/2023",
+                        "10/2023",
+                        "11/2023",
+                        "12/2023",
+                        "01/2024",
+                        "02/2024",
+                        "03/2024",
+                        "04/2024",
+                        "05/2024",
+                        "06/2024",
+                        "07/2024",
+                        "08/2024",
+                        "09/2024",
+                        "10/2024",
+                        "11/2024",
+                        "12/2024",
+                        "01/2025",
+                        "02/2025",
+                        "03/2025",
+                        "04/2025",
+                        "05/2025",
+                        "06/2025",
+                        "07/2025",
+                        "08/2025",
+                        "09/2025",
+                        "10/2025"
+                      ]
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(custo_viajante)",
+                  "axis": {
+                    "hideTitle": true,
+                    "hideLabels": true,
+                    "hideGrid": true
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Diretoria",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": false
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "showDescription": false,
+                "title": "Custo de viagem por viajante em R$"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "1cf7b7af",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "99eeeb30",
+                  "fields": [
+                    {
+                      "name": "Diretoria",
+                      "expression": "`Diretoria`"
+                    },
+                    {
+                      "name": "mes_ano",
+                      "expression": "`mes_ano`"
+                    },
+                    {
+                      "name": "count(viajante)",
+                      "expression": "COUNT(`viajante`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "mes_ano",
+                  "axis": {
+                    "hideLabels": false,
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "custom-order",
+                      "orderedValues": [
+                        "01/2023",
+                        "02/2023",
+                        "03/2023",
+                        "04/2023",
+                        "05/2023",
+                        "06/2023",
+                        "07/2023",
+                        "08/2023",
+                        "09/2023",
+                        "10/2023",
+                        "11/2023",
+                        "12/2023",
+                        "01/2024",
+                        "02/2024",
+                        "03/2024",
+                        "04/2024",
+                        "05/2024",
+                        "06/2024",
+                        "07/2024",
+                        "08/2024",
+                        "09/2024",
+                        "10/2024",
+                        "11/2024",
+                        "12/2024",
+                        "01/2025",
+                        "02/2025",
+                        "03/2025",
+                        "04/2025",
+                        "05/2025",
+                        "06/2025",
+                        "07/2025",
+                        "08/2025",
+                        "09/2025",
+                        "10/2025"
+                      ]
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "count(viajante)",
+                  "axis": {
+                    "hideTitle": true,
+                    "hideLabels": true,
+                    "hideGrid": true,
+                    "labelAngle": 90
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Diretoria",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": false
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "showDescription": false,
+                "title": "Quantidade de viagens registradas",
+                "description": "Empregados + contratados"
+              },
+              "mark": {
+                "colors": [
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 5
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 2
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 3
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 4
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 5
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 6
+                  },
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 7
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 3,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "53f33e25",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# <span style=\"text-align:center;display:block\">Viagens por Diretoria</span>\n",
+                "\n",
+                "<span style=\"text-align:center;display:block;\"><span style=\"font-size:14px\">**Informações públicas disponíveis no Portal da Transparência&#32;**</span><span style=\"font-size:14px\"> </span>**Petrobras**</span>"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "17b803fb",
+            "queries": [
+              {
+                "name": "dashboards/01f0dd0cb30618dea084f9db967f408a/datasets/01f0dd121ac41b9daf7c7af282adc301_ano_viagem",
+                "query": {
+                  "datasetName": "99eeeb30",
+                  "fields": [
+                    {
+                      "name": "ano_viagem",
+                      "expression": "`ano_viagem`"
+                    },
+                    {
+                      "name": "ano_viagem_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "ano_viagem",
+                    "queryName": "dashboards/01f0dd0cb30618dea084f9db967f408a/datasets/01f0dd121ac41b9daf7c7af282adc301_ano_viagem"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Ano"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 2,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "e27eb293",
+            "queries": [
+              {
+                "name": "dashboards/01f0dd0cb30618dea084f9db967f408a/datasets/01f0dd121ac41b9daf7c7af282adc301_Diretoria",
+                "query": {
+                  "datasetName": "99eeeb30",
+                  "fields": [
+                    {
+                      "name": "Diretoria",
+                      "expression": "`Diretoria`"
+                    },
+                    {
+                      "name": "Diretoria_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Diretoria",
+                    "queryName": "dashboards/01f0dd0cb30618dea084f9db967f408a/datasets/01f0dd121ac41b9daf7c7af282adc301_Diretoria"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 2,
+            "width": 2,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "a30ab57c",
+            "queries": [
+              {
+                "name": "dashboards/01f0dd0cb30618dea084f9db967f408a/datasets/01f0dd121ac41b9daf7c7af282adc301_tipo_contrato",
+                "query": {
+                  "datasetName": "99eeeb30",
+                  "fields": [
+                    {
+                      "name": "tipo_contrato",
+                      "expression": "`tipo_contrato`"
+                    },
+                    {
+                      "name": "tipo_contrato_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "tipo_contrato",
+                    "queryName": "dashboards/01f0dd0cb30618dea084f9db967f408a/datasets/01f0dd121ac41b9daf7c7af282adc301_tipo_contrato"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Tipo contrato"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 2,
+            "height": 1
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {
+        "light": "#F4F2ED",
+        "dark": "#1F1E1D"
+      },
+      "widgetBackgroundColor": {
+        "light": "#EBE9E2",
+        "dark": "#1B1817"
+      },
+      "widgetBorderColor": {
+        "light": "#D5CEC3",
+        "dark": "#2F2E2B"
+      },
+      "fontColor": {
+        "light": "#3D3C39",
+        "dark": "#FAFBF9"
+      },
+      "selectionColor": {
+        "light": "#5F7E52",
+        "dark": "#7A8F3E"
+      },
+      "visualizationColors": [
+        "#1A4F27",
+        "#B35900",
+        "#3A9BDC",
+        "#7A8F3E",
+        "#E8B200",
+        "#767676",
+        "#C23B22"
+      ],
+      "widgetHeaderAlignment": "LEFT"
+    },
+    "applyModeEnabled": false
+  }
+}
