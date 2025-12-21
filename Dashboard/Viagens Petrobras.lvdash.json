@@ -55,6 +55,10 @@
               "encodings": {
                 "x": {
                   "fieldName": "mes_ano",
+                  "axis": {
+                    "hideLabels": false,
+                    "hideTitle": true
+                  },
                   "scale": {
                     "type": "categorical",
                     "sort": {
